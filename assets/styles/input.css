@@ -1,0 +1,61 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+
+input{
+    display: block;
+    margin: auto;
+}
+
+input[type=submit]{
+    margin-bottom: 10px;
+}
+
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+}
+
+div{
+    margin-bottom: 20px;
+}
+
+div p{
+    width: 230px;
+    margin: auto;
+    text-align: left;
+    font-size: 14px;
+    color: gray;
+}
+
+form{
+    display: block;
+    text-align: center;
+
+    padding: 30px 50px;
+    border-radius: 5px;
+    border: 2px solid black;
+}
+
+input[type=text], input[type=password], input[type=email], select{
+    padding-left: 10px;
+    height: 32px;
+    width: 220px;
+    font-size: 16px;
+    border-radius: 5px;
+    border-width: 2px;
+    border-color: rgb(110, 110, 110);
+    outline: none;
+    color: black;
+}
+
+input[type=submit]{
+    margin-top: 30px;
+    width: 140px;
+    height: 32px;
+    font-size: 16px;
+}

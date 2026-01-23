@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System | Sign Up</title>
+    <link rel="stylesheet" href="http://localhost:8080/inputStyles">
+</head>
+<body>
+    <form action="http://localhost:8080/createUser" method="post">
+        <div>
+            <p>Username</p>
+        <input name="user_name" type="text" placeholder="example123">
+        </div>
+        <div>
+            <p>Email</p>
+        <input name="email" type="email" placeholder="example@gmail.com">
+        </div>
+        <div>
+            <p>Password</p>
+        <input name="password" type="password" placeholder="********">
+        </div>
+        <div>
+            <p>Role</p>
+            <select name="role">
+                <option value="User" >User</option>
+            </select><br>
+        </div>
+        <input type="submit" value="Sign Up">
+    </form>
+</body>
+</html>

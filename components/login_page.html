@@ -4,16 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>login</title>
+    <link rel="stylesheet" href="http://localhost:8080/inputStyles">
 </head>
 <body>
 
     <form action="http://localhost:8080/authenticate" method="post">
-        <input name="user_name" type="text" placeholder="user_name"><br>
-        <input name="password" type="password" placeholder="********"><br>
+        <div>
+            <p>Username</p>
+            <input name="user_name" type="text" placeholder="user_name">
+        </div>
+        <div>
+            <p>Password</p>
+            <input name="password" type="password" placeholder="********">
+        </div>
         <input type="submit" value="Sign in">
-    </form>
 
-    <p>Don't have an account? Ask the System administrator to create one for you.</p>
+        <p style="max-width: 220px; margin-top: 40px" id="no_account">Don't have an account? Ask the System administrator to create one for you.</p>
+
+    </form>
     
 </body>
 </html>
