@@ -1,0 +1,28 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+
+body{
+    display: flex;
+
+}
+
+.main_content{
+    width: 100%;
+    height: 100vh;
+    background-color: red;
+}
+
+.shown{
+    background-color: aquamarine;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hidden{
+    display: none;
+}

@@ -4,10 +4,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory Management System Home</title>
+    <link rel="stylesheet" href="http://localhost:8080/sideBarStyleSheet" >
+    <link rel="stylesheet" href="http://localhost:8080/mainPageStyleSheet" >
 </head>
 <body>
 
-    <p>Welcome to the Rafe Aaron Industries Inventory Management System</p>
+    <div class="side_bar">
+        <div class="welcome_header">
+            <p id="welcome"></p>
+        </div>
+
+        <div class="options">
+            <ol class="options_list">
+                <li id="dashboard_option" class="selected">Dashboard</li>
+                <li id="projects_option">Projects</li>
+                <li id="supplies_option">Supplies</li>
+            </ol>
+
+            <div class="divider"></div>
+
+            <ol class="options_list">
+                <li id="profile_option">Profile</li>
+                <li id="users_option">Users</li>
+            </ol>
+        </div>
+
+        <div class="logout">
+            <p>Log Out</p>
+        </div>
+    </div>
+
+    <div class="main_content">
+
+        <div id="dashboard_mini_page" class="shown">
+            Dashboard Mini Page
+        </div>
+
+        <div id="projects_mini_page" class="hidden">
+            Projects Mini Page
+        </div>
+
+        <div id="supplies_mini_page" class="hidden">
+            Supplies Mini Page
+        </div>
+
+        <div id="profile_mini_page" class="hidden">
+            Profile Mini Page
+        </div>
+
+        <div id="users_mini_page" class="hidden">
+            Users Mini Page
+        </div>
+    </div>
     
 </body>
+
+<script>
+    const param = document.location.href.split("=")[1];
+
+    const welcome_statement = document.getElementById("welcome");
+    welcome_statement.textContent = `Welcome ${param}`;
+
+    const options = ["dashboard_option", "projects_option", "supplies_option", "profile_option", "users_option"];
+
+    const mini_pages = ["dashboard_mini_page", "projects_mini_page", "supplies_mini_page", "profile_mini_page", "users_mini_page"];
+
+    let choosen_option = "dashboard_option";
+    let mini_page_chosen = "dashboard_mini_page"
+
+    options.forEach((option, index) => {
+
+        document.getElementById(option).addEventListener("click", () => {
+            document.getElementById(choosen_option).classList.remove("selected")
+            document.getElementById(mini_page_chosen).classList.remove("shown")
+            document.getElementById(mini_page_chosen).classList.add("hidden")
+            document.getElementById(mini_pages[index]).classList.remove("hidden")
+            document.getElementById(mini_pages[index]).classList.add("shown")
+            document.getElementById(option).classList.add("selected")
+            choosen_option = option
+            mini_page_chosen = mini_pages[index]
+        })
+    })
+
+    mini_pages.forEach((mini_page) => {
+
+        document.getElementById(mini_page).addEventListener("click", () => {
+            document.getElementById(mini_page_chosen).classList.remove("shown")
+            document.getElementById(mini_page_chosen).classList.add("hidden")
+            document.getElementById(mini_page).classList.add("shown")
+            mini_page_chosen = mini_page
+        })
+    })
+
+</script>
+
 </html>

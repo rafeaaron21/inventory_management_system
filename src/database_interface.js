@@ -20,7 +20,7 @@ async function getUserWithCredentials(username, password){
     console.log(password)
 
     try{
-        const [rows, fields] = await access.execute("SELECT id FROM Users WHERE user_name = ? AND password = ?", [username, password]);
+        const [rows, fields] = await access.execute("SELECT * FROM Users WHERE user_name = ? AND password = ?", [username, password]);
         console.log(rows)
         return rows
     }

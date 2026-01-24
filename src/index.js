@@ -4,33 +4,54 @@ const {connectToDatabase, getUserWithCredentials, createUser} = require("./datab
 const port = 8080
 
 const server = http.createServer( async (req, res) => {
-    if(req.url == "/")
+
+    const url = new URL(req.url, `http://${req.headers.host}`);
+
+    if(url.pathname == "/")
     {
         const file = fs.readFileSync("./components/start_page.html")
         res.write(file.toString());
         res.end();
     }
 
-    else if(req.url == "/inputStyles"){
+    else if(url.pathname == "/inputStyles"){
         const file = fs.readFileSync("./assets/styles/input.css")
         res.write(file.toString());
         res.end();
     }
 
-    else if(req.url == "/login")
+    else if(url.pathname == "/sideBarStyleSheet"){
+        const file = fs.readFileSync("./assets/styles/side_bar.css")
+        res.write(file.toString());
+        res.end();
+    }
+
+    else if(url.pathname == "/sideBarStyleSheet"){
+        const file = fs.readFileSync("./assets/styles/side_bar.css")
+        res.write(file.toString());
+        res.end();
+    }
+
+    else if(url.pathname == "/mainPageStyleSheet"){
+        const file = fs.readFileSync("./assets/styles/main_page.css")
+        res.write(file.toString());
+        res.end();
+    }
+
+    else if(url.pathname == "/login")
     {
         const file = fs.readFileSync("./components/login_page.html")
         res.write(file.toString());
         res.end();
     }
 
-    else if(req.url == "/signup"){
+    else if(url.pathname == "/signup"){
         const file = fs.readFileSync("./components/sign_up_page.html")
         res.write(file.toString());
         res.end();
     }
 
-    else if(req.url == "/createUser"){
+    else if(url.pathname == "/createUser"){
         let data = ""
         req.on("data", chunk => {
             data += chunk.toString()
@@ -61,14 +82,14 @@ const server = http.createServer( async (req, res) => {
         })
     }
 
-    else if(req.url == "/home"){
+    else if(url.pathname == "/home"){
 
         const file = fs.readFileSync("./components/main_page.html")
         res.write(file.toString());
         res.end();
     }
 
-    else if(req.url == "/authenticate")
+    else if(url.pathname == "/authenticate")
     {
 
         let data = ""
@@ -81,11 +102,13 @@ const server = http.createServer( async (req, res) => {
             inter_m = data.split("&")
 
             let user = await getUserWithCredentials(inter_m[0].split("=")[1], inter_m[1].split("=")[1])
-            console.log(user)
+            console.log(user[0]["user_name"])
             if(user.length == 1)
+
             {
+                res
                 res.writeHead(302, {
-                    'Location': `http://localhost:8080/home?user_id=${user[0].id}` // Specify the new URL
+                    'Location': `http://localhost:8080/home?user=${user[0]["user_name"]}`,
                 });
                 res.end();
             }
