@@ -45,7 +45,23 @@
         </div>
 
         <div id="supplies_mini_page" class="hidden">
-            Supplies Mini Page
+
+            <div class="supplies_mini_table_header">
+                <p id="supplies_header">Supplies Table</p>
+                <p id="add_inventory">Add New Inventory</p>
+            </div>
+            <table id="supplies_table">
+                <thead>
+                    <tr>
+                        <th>Item id</th>
+                        <th>Item name</th>
+                        <th>Item type</th>
+                        <th>Date Added</th>
+                        <th>Number of Items</th>
+                        <th>Number of Items allocated</th>
+                    </tr>
+                </thead>
+            </table>
         </div>
 
         <div id="profile_mini_page" class="hidden">
@@ -83,6 +99,48 @@
             document.getElementById(option).classList.add("selected")
             choosen_option = option
             mini_page_chosen = mini_pages[index]
+
+            if(mini_page_chosen == "supplies_mini_page"){
+
+                fetch("http://localhost:8080/getinventory")
+                .then(response =>
+                    response.json()
+                )
+                .then((res) => {
+                    console.log(res)
+
+                    let data = res["data"]
+                    data.forEach((data_point) => {
+                        let table = document.getElementById("supplies_table")
+                        let new_row = table.insertRow(-1)
+
+                        let cell1 = new_row.insertCell(0);
+                        let cell2 = new_row.insertCell(1);
+                        let cell3 = new_row.insertCell(2);
+                        let cell4 = new_row.insertCell(3);
+                        let cell5 = new_row.insertCell(4);
+                        let cell6 = new_row.insertCell(5);
+
+                        cell1.textContent = data_point["item_id"];
+                        cell2.textContent = data_point["item_name"];
+                        cell3.textContent = data_point["type"];
+                        cell4.textContent = data_point["date_added"];
+                        cell5.textContent = data_point["number_of_items"];
+                        cell6.textContent = data_point["number_of_items_allocated"];
+
+                        cell1.style = "text-align: right"
+                        cell2.style = "text-align: center"
+                        cell3.style = "text-align: center"
+                        cell4.style = "text-align: center"
+                        cell5.style = "text-align: right"
+                        cell6.style = "text-align: right"
+                    })
+                    
+
+                }).catch((err) => {
+                    console.log(err)
+                })
+            }
         })
     })
 
@@ -95,6 +153,8 @@
             mini_page_chosen = mini_page
         })
     })
+
+
 
 </script>
 

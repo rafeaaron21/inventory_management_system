@@ -54,8 +54,46 @@ async function createUser(username, password, role, email){
 
 }
 
+async function createInventoryItems(item_name, type, date_added, number_of_items) {
+    const access = await connectToDatabase();
+
+    try{
+        const [results] = await access.execute("INSERT INTO Inventory VALUES(0, ?, ?, ?, ?, 0)", [item_name, type, date_added, number_of_item]);
+
+        console.log(results.insertId)
+
+        return results.insertId;
+    }
+    catch(err){
+        console.log(err)
+        return -1;
+    }
+    finally{
+        access.end();
+    }
+}
+
+async function getInventoryItems(){
+
+    const access = await connectToDatabase();
+
+    try{
+        const [rows, fields] = await access.execute("SELECT * FROM Inventory");
+        console.log(rows)
+        return rows
+    }
+    catch(err){
+        console.log(err)
+    }
+    finally{
+        access.end();
+    }
+
+}
+
 module.exports = {
     connectToDatabase,
     getUserWithCredentials,
-    createUser
+    createUser,
+    getInventoryItems
 }

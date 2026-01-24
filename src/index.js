@@ -1,6 +1,6 @@
 const http = require("http")
 const fs = require("fs")
-const {connectToDatabase, getUserWithCredentials, createUser} = require("./database_interface")
+const {getUserWithCredentials, createUser, getInventoryItems} = require("./database_interface")
 const port = 8080
 
 const server = http.createServer( async (req, res) => {
@@ -118,6 +118,21 @@ const server = http.createServer( async (req, res) => {
                 res.end()
             }
         })
+    }
+
+    else if(url.pathname == "/getinventory"){
+        const inventoryItems = await getInventoryItems();
+
+        console.log(inventoryItems)
+
+        if(inventoryItems.length > 0){
+            res.write(JSON.stringify({"data": inventoryItems}));
+            console.log(JSON.stringify({"data": inventoryItems}))
+            res.end()
+        }else{
+            res.write(JSON.stringify({"data": []}))
+            res.end()
+        }
     }
 
     else{
