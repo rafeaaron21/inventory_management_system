@@ -71,6 +71,22 @@ async function createProject(project_name, project_head, start_date, completion_
     }
 }
 
+async function deleteUser(id) {
+    const access = await connectToDatabase();
+
+    try{
+        const [results] = await access.execute("DELETE FROM Users WHERE id = ?", [id]);
+        return results.affectedRows;
+    }
+    catch(err){
+        console.log(err)
+        return -(err.errno);
+    }
+    finally{
+        access.end();
+    }
+}
+
 async function deleteInventoryItem(id) {
     const access = await connectToDatabase();
 
@@ -178,5 +194,6 @@ module.exports = {
     getUsers,
     getProjects,
     createProject,
-    deleteInventoryItem
+    deleteInventoryItem,
+    deleteUser
 }

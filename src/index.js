@@ -1,6 +1,6 @@
 const http = require("http")
 const fs = require("fs")
-const {getUserWithCredentials, createUser, getInventoryItems, getUsers, getProjects, createProject, createInventoryItem, deleteInventoryItem} = require("./database_interface")
+const {getUserWithCredentials, createUser, getInventoryItems, getUsers, getProjects, createProject, createInventoryItem, deleteInventoryItem, deleteUser} = require("./database_interface")
 const port = 8080
 
 const server = http.createServer( async (req, res) => {
@@ -185,6 +185,31 @@ const server = http.createServer( async (req, res) => {
 
 
             let result = await deleteInventoryItem(inter_m["delete_id"])
+            console.log(result)
+            
+            if(result < 0){
+                res.write("Delete Operation Failed: " + result)
+                res.end()
+            }else{
+                res.write("Delete Operation Successful")
+                res.end()
+            }
+        })
+    }
+
+    else if(url.pathname == "/deleteUser")
+    {
+
+        let data = ""
+        req.on("data", chunk => {
+            data += chunk.toString()
+        });
+
+        req.on("end", async () => {
+            inter_m = JSON.parse(data)
+
+
+            let result = await deleteUser(inter_m["delete_id"])
             console.log(result)
             
             if(result < 0){
