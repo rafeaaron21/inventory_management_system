@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Inventory | Inventory Management System</title>
+    <link rel="stylesheet" href="http://localhost:8080/inputStyles">
+</head>
+<body>
+    <div>
+        <div class="heading" style="text-align: center; font-size: 32px">Add Inventory Item</div>
+        <div class="add_inventory_form">
+            <form id="add_inventory_form" action="http://localhost:8080/add_inventory" method="post">
+                <input id="item_name" name="item_name" type="text" placeholder="Item Name">
+                <input id="item_type" name="item_type" type="text" placeholder="Item Type">
+                <input id="number_of_items" name="number_of_items" type="number" placeholder="5">
+
+                <input type="submit" value="Add Into Inventory">
+            </form>
+        </div>
+    </div>
+</body>
+
+<script defer>
+    document.getElementById("add_inventory_form").addEventListener("submit", (e) => {
+        e.preventDefault()
+
+        fetch("http://localhost:8080/add_inventory_item", {method: 'post', body: JSON.stringify(
+            {
+                'item_name': document.getElementById("item_name").value,
+                'item_type': document.getElementById("item_type").value,
+                'number_of_items': document.getElementById("number_of_items").value,
+            }
+        )}).then(res => res.json()).then((res) => {
+            console.log(res)
+            alert("Item Added Successfully")
+
+            document.getElementById("item_name").value = ""
+            document.getElementById("item_type").value = ""
+            document.getElementById("number_of_items").value = ""
+
+            window.history.back()
+        }).catch(err => {
+            console.log(err)
+            alert(err)
+        })
+    })
+</script>
+</html>

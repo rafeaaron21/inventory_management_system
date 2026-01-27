@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Project | Inventory Management System</title>
+    <link rel="stylesheet" href="http://localhost:8080/inputStyles">
+</head>
+<body>
+    <div>
+        <div class="heading" style="text-align: center; font-size: 32px">Add Project</div>
+        <div class="add_project_form">
+            <form id="add_project_form" action="http://localhost:8080/add_project" method="post">
+                <input id="project_name" name="project_name" type="text" placeholder="Project Name">
+                <input id="project_head" name="project_head" type="text" placeholder="Project Head">
+                <input id="start_date" name="start_date" type="date" placeholder="Start date">
+                <input id="completion_date" name="completion_date" type="date" placeholder="Completion Date">
+
+                <input type="submit" value="Add Project">
+            </form>
+        </div>
+    </div>
+</body>
+
+<script defer>
+    document.getElementById("add_project_form").addEventListener("submit", (e) => {
+        e.preventDefault()
+
+        fetch("http://localhost:8080/add_project", {method: 'post', body: JSON.stringify(
+            {
+                'project_name': document.getElementById("project_name").value,
+                'project_head': document.getElementById("project_head").value,
+                'start_date': document.getElementById("start_date").value,
+                'completion_date': document.getElementById("completion_date").value,
+            }
+        )}).then(res => res.json()).then((res) => {
+            console.log(res)
+            alert("Project Added Successfully")
+        }).catch(err => {
+            console.log(err)
+            alert(err)
+        })
+    })
+</script>
+</html>

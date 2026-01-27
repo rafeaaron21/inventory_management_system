@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add User | Inventory Management System</title>
+    <link rel="stylesheet" href="http://localhost:8080/inputStyles">
+</head>
+<body>
+    <div>
+        <div class="heading" style="text-align: center; font-size: 32px">Create New User</div>
+        <div class="create_user_form">
+            <form id="create_user_form">
+                <input id="user_name" name="user_name" type="text" placeholder="example12">
+                <input id="email" name="email" type="email" placeholder="example@gmail.com">
+
+                <select id="role" name="role">
+                    <option value="User">User</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Manager">Manager</option>
+                </select>
+
+                <input id="password" name="password" type="password" placeholder="********">
+
+                <input type="submit" value="Add User">
+            </form>
+        </div>
+    </div>
+</body>
+
+<script defer>
+    document.getElementById("create_user_form").addEventListener("submit", (e) => {
+        e.preventDefault()
+
+        fetch("http://localhost:8080/createUser", {method: 'post', body: JSON.stringify(
+            {
+                'user_name': document.getElementById("user_name").value,
+                'email': document.getElementById("email").value,
+                'role': document.getElementById("role").value,
+                'password': document.getElementById("password").value,
+            }
+        )}).then(res => res.json()).then((res) => {
+            console.log(res)
+            alert("User Added Successfully")
+        }).catch(err => {
+            console.log(err)
+            alert(err)
+        })
+    })
+</script>
+</html>

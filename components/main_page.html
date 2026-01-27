@@ -29,7 +29,7 @@
             </ol>
         </div>
 
-        <div class="logout">
+        <div class="logout" id="logout">
             <p>Log Out</p>
         </div>
     </div>
@@ -42,6 +42,21 @@
 
         <div id="projects_mini_page" class="hidden">
             Projects Mini Page
+
+            <div class="projects_mini_table_header">
+                <p id="projects_header">Projects Table</p>
+                <p id="create_projects">Add New Project</p>
+            </div>
+            <table id="projects_table">
+                <tr>
+                        <th>Project id</th>
+                        <th>Project name</th>
+                        <th>Project head</th>
+                        <th>Start date</th>
+                        <th>Status</th>
+                        <th>Completion date</th>
+                </tr>
+            </table>
         </div>
 
         <div id="supplies_mini_page" class="hidden">
@@ -51,16 +66,15 @@
                 <p id="add_inventory">Add New Inventory</p>
             </div>
             <table id="supplies_table">
-                <thead>
-                    <tr>
+                <tr>
                         <th>Item id</th>
                         <th>Item name</th>
                         <th>Item type</th>
                         <th>Date Added</th>
                         <th>Number of Items</th>
                         <th>Number of Items allocated</th>
-                    </tr>
-                </thead>
+                        <th></th>
+                </tr>
             </table>
         </div>
 
@@ -69,24 +83,121 @@
         </div>
 
         <div id="users_mini_page" class="hidden">
-            Users Mini Page
+
+            <div class="users_mini_page_header">
+                <p id="users_header">New Users Table</p>
+                <p id="add_new_user">Add New User</p>
+            </div>
+            <table id="users_table">
+                <thead>
+                    <tr>
+                        <th>user ID</th>
+                        <th>user Email</th>
+                        <th>User Name</th>
+                        <th>User Role</th>
+
+                    </tr>
+                </thead>
+            </table>
         </div>
     </div>
     
 </body>
 
-<script>
+<script defer>
     const param = document.location.href.split("=")[1];
 
     const welcome_statement = document.getElementById("welcome");
-    welcome_statement.textContent = `Welcome ${param}`;
+    welcome_statement.textContent = `Welcome ${param}(Admin)`;
 
     const options = ["dashboard_option", "projects_option", "supplies_option", "profile_option", "users_option"];
 
     const mini_pages = ["dashboard_mini_page", "projects_mini_page", "supplies_mini_page", "profile_mini_page", "users_mini_page"];
 
+    const tables = ["dashboard_users", "projects_table", "supplies_table", "profile_table", "users_table"]
+
     let choosen_option = "dashboard_option";
     let mini_page_chosen = "dashboard_mini_page"
+    let number_of_rows = 0;
+
+    async function deleteInventoryItem(id){
+        await fetch(`http://localhost:8080/deleteInventoryItem`, {method: 'post', body: JSON.stringify({'delete_id': id})}).then(res => {
+            alert(res.text())
+    }).then(() => {
+    }).catch((err) => {
+        console.log(err)
+    })
+    }
+
+    async function refreshTable(table_name){
+
+        const apis = ["http://localhost:8080/getinventory", "http://localhost:8080/getprojects", "http://localhost:8080/getusers"]
+        const tables = ["supplies_table", "projects_table", "users_table"]
+
+        if(number_of_rows > 0){
+                while(number_of_rows > 0){
+                    let table = document.getElementById(table_name)
+                    table.deleteRow(1)
+                    number_of_rows--;
+                }
+            }
+
+            fetch(apis[tables.indexOf(table_name)])
+                .then(response =>
+                    response.json()
+                )
+                .then((res) => {
+                    console.log(res)
+
+                    let data = res["data"]
+                    data.forEach((data_point) => {
+
+                        let table = document.getElementById(table_name)
+                        table.style = "width: 100%;"
+
+                        number_of_rows++;
+
+                        let new_row = table.insertRow(-1);
+
+                        let cell1 = new_row.insertCell(0);
+                        let cell2 = new_row.insertCell(1);
+                        let cell3 = new_row.insertCell(2);
+                        let cell4 = new_row.insertCell(3);
+                        let cell5 = new_row.insertCell(4);
+                        let cell6 = new_row.insertCell(5);
+                        let cell7 = new_row.insertCell(6);
+
+                        cell1.textContent = data_point["item_id"];
+                        cell2.textContent = data_point["item_name"];
+                        cell3.textContent = data_point["type"];
+                        cell4.textContent = data_point["date_added"];
+                        cell5.textContent = data_point["number_of_items"];
+                        cell6.textContent = data_point["number_of_items_allocated"];
+
+                        const deleteBtn = document.createElement("button")
+                        deleteBtn.textContent = "Delete";
+                        deleteBtn.addEventListener("click", async () => {
+                            await deleteInventoryItem(data_point["item_id"])
+                        })
+
+                        cell7.appendChild(deleteBtn)
+
+                        
+
+                        cell1.style = "text-align: right"
+                        cell2.style = "text-align: center"
+                        cell3.style = "text-align: center"
+                        cell4.style = "text-align: center"
+                        cell5.style = "text-align: right"
+                        cell6.style = "text-align: right"
+                        cell7.style = "text-align: center"
+                    })
+                    
+
+                }).catch((err) => {
+                    console.log(err)
+                })
+    }
 
     options.forEach((option, index) => {
 
@@ -97,8 +208,19 @@
             document.getElementById(mini_pages[index]).classList.remove("hidden")
             document.getElementById(mini_pages[index]).classList.add("shown")
             document.getElementById(option).classList.add("selected")
-            choosen_option = option
-            mini_page_chosen = mini_pages[index]
+
+            if(number_of_rows > 0){
+                while(number_of_rows > 0){
+                    let table = document.getElementById(tables[options.indexOf(choosen_option)])
+                    table.deleteRow(1)
+                    number_of_rows--;
+                }
+            }
+
+            choosen_option = option;
+            mini_page_chosen = mini_pages[options.indexOf(choosen_option)]
+
+            console.log(mini_page_chosen)
 
             if(mini_page_chosen == "supplies_mini_page"){
 
@@ -111,8 +233,71 @@
 
                     let data = res["data"]
                     data.forEach((data_point) => {
+
                         let table = document.getElementById("supplies_table")
+                        table.style = "width: 100%;"
+
+                        number_of_rows++;
+
+                        let new_row = table.insertRow(-1);
+
+                        let cell1 = new_row.insertCell(0);
+                        let cell2 = new_row.insertCell(1);
+                        let cell3 = new_row.insertCell(2);
+                        let cell4 = new_row.insertCell(3);
+                        let cell5 = new_row.insertCell(4);
+                        let cell6 = new_row.insertCell(5);
+                        let cell7 = new_row.insertCell(6);
+
+                        cell1.textContent = data_point["item_id"];
+                        cell2.textContent = data_point["item_name"];
+                        cell3.textContent = data_point["type"];
+                        cell4.textContent = data_point["date_added"];
+                        cell5.textContent = data_point["number_of_items"];
+                        cell6.textContent = data_point["number_of_items_allocated"];
+                        const deleteBtn = document.createElement("button")
+                        deleteBtn.textContent = "Delete";
+                        deleteBtn.style = "margin: 20px;"
+                        deleteBtn.addEventListener("click", async () => {
+                            await deleteInventoryItem(data_point["item_id"])
+                            refreshTable("supplies_table")
+                        })
+
+                        cell7.appendChild(deleteBtn)
+
+                        cell1.style = "text-align: right"
+                        cell2.style = "text-align: center"
+                        cell3.style = "text-align: center"
+                        cell4.style = "text-align: center"
+                        cell5.style = "text-align: right"
+                        cell6.style = "text-align: right"
+                        cell7.style = "text-align: center"
+                    })
+                    
+
+                }).catch((err) => {
+                    console.log(err)
+                })
+            }
+
+            else if(mini_page_chosen == "projects_mini_page"){
+
+                fetch("http://localhost:8080/getprojects")
+                .then(response =>
+                    response.json()
+                )
+                .then((res) => {
+                    console.log(res)
+
+                    let table = document.getElementById("projects_table")
+                    table.style = "width: 100%"
+
+                    let data = res["data"]
+                    data.forEach((data_point) => {
                         let new_row = table.insertRow(-1)
+                        
+
+                        number_of_rows++;
 
                         let cell1 = new_row.insertCell(0);
                         let cell2 = new_row.insertCell(1);
@@ -121,19 +306,61 @@
                         let cell5 = new_row.insertCell(4);
                         let cell6 = new_row.insertCell(5);
 
-                        cell1.textContent = data_point["item_id"];
-                        cell2.textContent = data_point["item_name"];
-                        cell3.textContent = data_point["type"];
-                        cell4.textContent = data_point["date_added"];
-                        cell5.textContent = data_point["number_of_items"];
-                        cell6.textContent = data_point["number_of_items_allocated"];
+                        cell1.textContent = data_point["project_id"];
+                        cell2.textContent = data_point["project_name"];
+                        cell3.textContent = data_point["project_head"];
+                        cell4.textContent = data_point["start_date"];
+                        cell5.textContent = data_point["status"];
+                        cell6.textContent = data_point["completion_date"];
 
                         cell1.style = "text-align: right"
                         cell2.style = "text-align: center"
                         cell3.style = "text-align: center"
                         cell4.style = "text-align: center"
-                        cell5.style = "text-align: right"
-                        cell6.style = "text-align: right"
+                        cell5.style = "text-align: center"
+                        cell6.style = "text-align: center"
+                    })
+                    
+
+                }).catch((err) => {
+                    console.log(err)
+                })
+            }
+
+            else if(mini_page_chosen == "users_mini_page"){
+
+                fetch("http://localhost:8080/getusers")
+                .then(response =>
+                    response.json()
+                )
+                .then((res) => {
+                    console.log(res)
+
+                    let table = document.getElementById("users_table")
+                    table.style = "width: 100%"
+
+                    let data = res["data"]
+                    data.forEach((data_point) => {
+                        //let table = document.getElementById("users_table")
+                        let new_row = table.insertRow(-1)
+                        
+
+                        number_of_rows++;
+
+                        let cell1 = new_row.insertCell(0);
+                        let cell2 = new_row.insertCell(1);
+                        let cell3 = new_row.insertCell(2);
+                        let cell4 = new_row.insertCell(3);
+
+                        cell1.textContent = data_point["id"];
+                        cell2.textContent = data_point["email"];
+                        cell3.textContent = data_point["user_name"];
+                        cell4.textContent = data_point["role"];
+
+                        cell1.style = "text-align: right"
+                        cell2.style = "text-align: center"
+                        cell3.style = "text-align: center"
+                        cell4.style = "text-align: center"
                     })
                     
 
@@ -144,16 +371,21 @@
         })
     })
 
-    mini_pages.forEach((mini_page) => {
-
-        document.getElementById(mini_page).addEventListener("click", () => {
-            document.getElementById(mini_page_chosen).classList.remove("shown")
-            document.getElementById(mini_page_chosen).classList.add("hidden")
-            document.getElementById(mini_page).classList.add("shown")
-            mini_page_chosen = mini_page
-        })
+    document.getElementById("create_projects").addEventListener("click", () => {
+        window.location.href = "http://localhost:8080/add_project_page"
     })
 
+    document.getElementById("add_new_user").addEventListener("click", () => {
+        window.location.href = "http://localhost:8080/create_user_page"
+    })
+
+    document.getElementById("add_inventory").addEventListener("click", () => {
+        window.location.href = "http://localhost:8080/add_inventory_page"
+    })
+
+    document.getElementById("logout").addEventListener("click", () => {
+        window.location.replace("http://localhost:8080/login")
+    })
 
 
 </script>
